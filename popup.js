@@ -50,7 +50,7 @@ function setupEventListeners() {
     document.getElementById('copyBtn').addEventListener('click', handleCopy);
     
     // Style selection
-    document.querySelectorAll('.style-option').forEach(option => {
+    document.querySelectorAll('.style-card').forEach(option => {
         option.addEventListener('click', handleStyleSelection);
     });
     
@@ -93,16 +93,16 @@ function handleNext() {
 
 // Handle style selection
 function handleStyleSelection(event) {
-    const styleOption = event.currentTarget;
-    const style = styleOption.getAttribute('data-style');
+    const styleCard = event.currentTarget;
+    const style = styleCard.getAttribute('data-style');
     
     // Remove previous selection
-    document.querySelectorAll('.style-option').forEach(opt => {
+    document.querySelectorAll('.style-card').forEach(opt => {
         opt.classList.remove('selected');
     });
     
     // Add selection to clicked option
-    styleOption.classList.add('selected');
+    styleCard.classList.add('selected');
     selectedStyle = style;
     
     // Show/hide custom input
@@ -139,6 +139,12 @@ async function handleMakePrompt() {
     // Process the prompt
     processedPrompt = await processPrompt(originalPrompt, selectedStyle);
     document.getElementById('outputPrompt').value = processedPrompt;
+    
+    // Update output stats
+    updateOutputStats();
+    
+    // Update comparison text
+    document.getElementById('originalText').textContent = originalPrompt.substring(0, 50) + (originalPrompt.length > 50 ? '...' : '');
     
     // Update usage
     dailyUsage++;
@@ -179,19 +185,34 @@ async function handleCopy() {
         
         // Visual feedback
         const copyBtn = document.getElementById('copyBtn');
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
-        copyBtn.classList.add('copy-success');
+        const btnText = copyBtn.querySelector('.btn-text');
+        const btnIcon = copyBtn.querySelector('.btn-icon');
+        const originalText = btnText.textContent;
+        
+        btnText.textContent = 'Copied!';
+        btnIcon.textContent = '✅';
+        copyBtn.classList.add('copied');
         
         setTimeout(() => {
-            copyBtn.textContent = originalText;
-            copyBtn.classList.remove('copy-success');
+            btnText.textContent = originalText;
+            btnIcon.textContent = '✅';
+            copyBtn.classList.remove('copied');
         }, 2000);
         
     } catch (error) {
         console.error('Failed to copy:', error);
         showError('Failed to copy to clipboard');
     }
+}
+
+// Update output statistics
+function updateOutputStats() {
+    const output = document.getElementById('outputPrompt').value;
+    const wordCount = output.trim().split(/\s+/).length;
+    const charCount = output.length;
+    
+    document.getElementById('wordCount').textContent = `${wordCount} words`;
+    document.getElementById('charCount').textContent = `${charCount} characters`;
 }
 
 // Show/hide limit modal
@@ -206,7 +227,7 @@ function hideLimitModal() {
 // Navigation functions
 function goToStep(step) {
     // Hide all steps
-    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.step-panel').forEach(s => s.classList.remove('active'));
     
     // Show target step
     document.getElementById(`step${step}`).classList.add('active');
@@ -219,13 +240,14 @@ function goToStep(step) {
 function updateUI() {
     // Update usage display
     const usageDisplay = document.getElementById('usageDisplay');
-    usageDisplay.textContent = `${dailyUsage}/5 prompts used today`;
-    usageDisplay.classList.remove('success', 'warning', 'danger');
+    const usageText = usageDisplay.querySelector('.usage-text');
+    usageText.textContent = `${dailyUsage}/5 prompts used today`;
+    usageText.classList.remove('warning', 'danger');
     
     if (dailyUsage >= 5) {
-        usageDisplay.classList.add('danger');
+        usageText.classList.add('danger');
     } else if (dailyUsage >= 3) {
-        usageDisplay.classList.add('warning');
+        usageText.classList.add('warning');
     }
     
     // Enable/disable buttons based on inputs
@@ -242,7 +264,7 @@ function resetForm() {
     document.getElementById('customStyleInput').classList.add('hidden');
     
     // Clear style selection
-    document.querySelectorAll('.style-option').forEach(opt => {
+    document.querySelectorAll('.style-card').forEach(opt => {
         opt.classList.remove('selected');
     });
     

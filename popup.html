@@ -5,110 +5,208 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prompt Maker</title>
     <link rel="stylesheet" href="popup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- Step 1: Input -->
-        <div id="step1" class="step active">
-            <div class="header">
-                <h2>What do you want to ask an AI?</h2>
-                <div class="usage-counter">
-                    <span id="usageDisplay">Loading...</span>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="brand">
+                <div class="brand-icon">✨</div>
+                <h1 class="brand-title">Prompt Maker</h1>
+            </div>
+            <div class="header-actions">
+                <div class="usage-badge" id="usageDisplay">
+                    <span class="usage-text">Loading...</span>
                 </div>
-            </div>
-            <div class="input-section">
-                <textarea 
-                    id="promptInput" 
-                    placeholder="Type your raw idea..."
-                    rows="6"
-                ></textarea>
-            </div>
-            <div class="button-section">
-                <button id="nextBtn" class="primary-btn">Next →</button>
+                <button id="themeBtn" class="icon-btn" title="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
             </div>
         </div>
 
-        <!-- Step 2: Choose Style -->
-        <div id="step2" class="step">
-            <div class="header">
-                <h2>How should this be explained?</h2>
-            </div>
-            <div class="style-options">
-                <div class="style-option" data-style="simple">
-                    <div class="style-icon">👶</div>
-                    <div class="style-label">Simple</div>
-                    <div class="style-desc">Short, plain language</div>
+        <div class="content-area">
+            <!-- Step 1: Input -->
+            <div id="step1" class="step-panel active">
+                <div class="step-header">
+                    <div class="step-indicator">
+                        <span class="step-number">1</span>
+                        <span class="step-title">What do you want to ask an AI?</span>
+                    </div>
+                    <div class="step-subtitle">Enter your raw idea and we'll make it better</div>
                 </div>
-                <div class="style-option" data-style="professional">
-                    <div class="style-icon">👔</div>
-                    <div class="style-label">Professional</div>
-                    <div class="style-desc">Polished, business-like</div>
+                
+                <div class="input-container">
+                    <div class="textarea-wrapper">
+                        <textarea 
+                            id="promptInput" 
+                            placeholder="Type your raw idea here... (e.g., 'blog about AI', 'email to customer', 'code a website')"
+                            rows="5"
+                            class="main-textarea"
+                        ></textarea>
+                        <div class="input-hint">
+                            <span class="hint-icon">💡</span>
+                            <span>Short prompts work great - we'll expand them automatically!</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="style-option" data-style="technical">
-                    <div class="style-icon">👩‍💻</div>
-                    <div class="style-label">Technical</div>
-                    <div class="style-desc">Structured, detailed</div>
-                </div>
-                <div class="style-option" data-style="custom">
-                    <div class="style-icon">✏️</div>
-                    <div class="style-label">Custom</div>
-                    <div class="style-desc">Your own style</div>
+                
+                <div class="action-bar">
+                    <button id="nextBtn" class="primary-button" disabled>
+                        <span>Continue</span>
+                        <span class="btn-icon">→</span>
+                    </button>
                 </div>
             </div>
-            <div id="customStyleInput" class="custom-input hidden">
-                <textarea 
-                    id="customStyle" 
-                    placeholder="Describe your preferred style..."
-                    rows="3"
-                ></textarea>
-            </div>
-            <div class="button-section">
-                <button id="backBtn" class="secondary-btn">← Back</button>
-                <button id="makePromptBtn" class="primary-btn">Make My Prompt →</button>
-            </div>
-        </div>
 
-        <!-- Step 3: Output -->
-        <div id="step3" class="step">
-            <div class="header">
-                <h2>Your optimized prompt (ready to copy)</h2>
+            <!-- Step 2: Choose Style -->
+            <div id="step2" class="step-panel">
+                <div class="step-header">
+                    <div class="step-indicator">
+                        <span class="step-number">2</span>
+                        <span class="step-title">Choose Your Style</span>
+                    </div>
+                    <div class="step-subtitle">How should your prompt be written?</div>
+                </div>
+                
+                <div class="style-grid">
+                    <div class="style-card" data-style="simple">
+                        <div class="style-card-icon">👶</div>
+                        <div class="style-card-content">
+                            <h3 class="style-card-title">Simple</h3>
+                            <p class="style-card-desc">Short, plain language that anyone can understand</p>
+                        </div>
+                        <div class="style-card-badge">Popular</div>
+                    </div>
+                    
+                    <div class="style-card" data-style="professional">
+                        <div class="style-card-icon">👔</div>
+                        <div class="style-card-content">
+                            <h3 class="style-card-title">Professional</h3>
+                            <p class="style-card-desc">Polished, business-appropriate tone</p>
+                        </div>
+                    </div>
+                    
+                    <div class="style-card" data-style="technical">
+                        <div class="style-card-icon">👩‍💻</div>
+                        <div class="style-card-content">
+                            <h3 class="style-card-title">Technical</h3>
+                            <p class="style-card-desc">Structured, detailed specifications</p>
+                        </div>
+                    </div>
+                    
+                    <div class="style-card" data-style="custom">
+                        <div class="style-card-icon">✏️</div>
+                        <div class="style-card-content">
+                            <h3 class="style-card-title">Custom</h3>
+                            <p class="style-card-desc">Define your own writing style</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="customStyleInput" class="custom-style-section hidden">
+                    <div class="custom-style-header">
+                        <span class="custom-style-title">✏️ Describe your custom style</span>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea 
+                            id="customStyle" 
+                            placeholder="e.g., 'Write like a friendly teacher explaining to a 12-year-old', 'Use lots of examples and analogies'..."
+                            rows="3"
+                            class="custom-textarea"
+                        ></textarea>
+                    </div>
+                </div>
+                
+                <div class="action-bar">
+                    <button id="backBtn" class="secondary-button">
+                        <span class="btn-icon">←</span>
+                        <span>Back</span>
+                    </button>
+                    <button id="makePromptBtn" class="primary-button" disabled>
+                        <span class="loading-spinner hidden"></span>
+                        <span class="btn-text">Create Prompt</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </div>
             </div>
-            <div class="output-section">
-                <textarea 
-                    id="outputPrompt" 
-                    readonly
-                    rows="8"
-                ></textarea>
-            </div>
-            <div class="button-section">
-                <button id="copyBtn" class="primary-btn">Copy Prompt</button>
-                <button id="newPromptBtn" class="secondary-btn">Create New</button>
+
+            <!-- Step 3: Output -->
+            <div id="step3" class="step-panel">
+                <div class="step-header">
+                    <div class="step-indicator">
+                        <span class="step-number">3</span>
+                        <span class="step-title">Your Enhanced Prompt</span>
+                    </div>
+                    <div class="step-subtitle">Ready to copy and paste into any AI tool</div>
+                </div>
+                
+                <div class="output-container">
+                    <div class="output-wrapper">
+                        <div class="output-header">
+                            <span class="output-label">✨ Enhanced Prompt</span>
+                            <div class="output-stats">
+                                <span id="wordCount" class="stat">0 words</span>
+                                <span id="charCount" class="stat">0 characters</span>
+                            </div>
+                        </div>
+                        <textarea 
+                            id="outputPrompt" 
+                            readonly
+                            rows="12"
+                            class="output-textarea"
+                            placeholder="Your enhanced prompt will appear here..."
+                        ></textarea>
+                    </div>
+                    
+                    <div class="prompt-comparison">
+                        <div class="comparison-item">
+                            <span class="comparison-label">Original:</span>
+                            <span id="originalText" class="comparison-text">-</span>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">Enhanced:</span>
+                            <span class="comparison-improvement">Much more detailed and effective!</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-bar">
+                    <button id="newPromptBtn" class="secondary-button">
+                        <span class="btn-icon">+</span>
+                        <span>New Prompt</span>
+                    </button>
+                    <button id="copyBtn" class="primary-button copy-button">
+                        <span class="copy-icon">📋</span>
+                        <span class="btn-text">Copy to Clipboard</span>
+                        <span class="btn-icon">✅</span>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Usage Limit Modal -->
-        <div id="limitModal" class="modal hidden">
-            <div class="modal-content">
+        <div id="limitModal" class="modal-overlay hidden">
+            <div class="modal-container">
                 <div class="modal-header">
-                    <h3>Daily Limit Reached</h3>
-                    <button id="closeModal" class="close-btn">×</button>
+                    <div class="modal-icon">⏰</div>
+                    <h3 class="modal-title">Daily Limit Reached</h3>
+                    <button id="closeModal" class="close-button">×</button>
                 </div>
-                <div class="modal-body">
-                    <p>You've used your 5 free prompts for today!</p>
-                    <p>Come back tomorrow for 5 more free prompt enhancements.</p>
-                    <div class="reset-info">
-                        <p><strong>Your limit resets at midnight.</strong></p>
+                <div class="modal-content">
+                    <p class="modal-message">You've used all 5 free prompts for today!</p>
+                    <p class="modal-submessage">Come back tomorrow for 5 more free prompt enhancements.</p>
+                    <div class="reset-info-card">
+                        <span class="reset-icon">🌙</span>
+                        <span class="reset-text">Your limit resets at midnight</span>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button id="okayBtn" class="primary-btn">Okay, Thanks!</button>
+                <div class="modal-actions">
+                    <button id="okayBtn" class="modal-button">Got it, thanks!</button>
                 </div>
             </div>
-        </div>
-
-        <!-- Theme Toggle -->
-        <div class="theme-toggle">
-            <button id="themeBtn" title="Toggle theme">🌙</button>
         </div>
     </div>
 
