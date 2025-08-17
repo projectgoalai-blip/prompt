@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Maker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Step 1: Input -->
+        <div id="step1" class="step active">
+            <div class="header">
+                <h2>What do you want to ask an AI?</h2>
+                <div class="usage-counter">
+                    <span id="usageDisplay">Loading...</span>
+                </div>
+            </div>
+            <div class="input-section">
+                <textarea 
+                    id="promptInput" 
+                    placeholder="Type your raw idea..."
+                    rows="6"
+                ></textarea>
+            </div>
+            <div class="button-section">
+                <button id="nextBtn" class="primary-btn">Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Choose Style -->
+        <div id="step2" class="step">
+            <div class="header">
+                <h2>How should this be explained?</h2>
+            </div>
+            <div class="style-options">
+                <div class="style-option" data-style="simple">
+                    <div class="style-icon">👶</div>
+                    <div class="style-label">Simple</div>
+                    <div class="style-desc">Short, plain language</div>
+                </div>
+                <div class="style-option" data-style="professional">
+                    <div class="style-icon">👔</div>
+                    <div class="style-label">Professional</div>
+                    <div class="style-desc">Polished, business-like</div>
+                </div>
+                <div class="style-option" data-style="technical">
+                    <div class="style-icon">👩‍💻</div>
+                    <div class="style-label">Technical</div>
+                    <div class="style-desc">Structured, detailed</div>
+                </div>
+                <div class="style-option" data-style="custom">
+                    <div class="style-icon">✏️</div>
+                    <div class="style-label">Custom</div>
+                    <div class="style-desc">Your own style</div>
+                </div>
+            </div>
+            <div id="customStyleInput" class="custom-input hidden">
+                <textarea 
+                    id="customStyle" 
+                    placeholder="Describe your preferred style..."
+                    rows="3"
+                ></textarea>
+            </div>
+            <div class="button-section">
+                <button id="backBtn" class="secondary-btn">← Back</button>
+                <button id="makePromptBtn" class="primary-btn">Make My Prompt →</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Output -->
+        <div id="step3" class="step">
+            <div class="header">
+                <h2>Your optimized prompt (ready to copy)</h2>
+            </div>
+            <div class="output-section">
+                <textarea 
+                    id="outputPrompt" 
+                    readonly
+                    rows="8"
+                ></textarea>
+            </div>
+            <div class="button-section">
+                <button id="copyBtn" class="primary-btn">Copy Prompt</button>
+                <button id="newPromptBtn" class="secondary-btn">Create New</button>
+            </div>
+        </div>
+
+        <!-- Usage Limit Modal -->
+        <div id="limitModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Daily Limit Reached</h3>
+                    <button id="closeModal" class="close-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <p>You've used your 5 free prompts for today!</p>
+                    <p>Come back tomorrow for 5 more free prompt enhancements.</p>
+                    <div class="reset-info">
+                        <p><strong>Your limit resets at midnight.</strong></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="okayBtn" class="primary-btn">Okay, Thanks!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="theme-toggle">
+            <button id="themeBtn" title="Toggle theme">🌙</button>
+        </div>
+    </div>
+
+    <script src="templates.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

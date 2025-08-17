@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Maker",
+  "version": "1.0.0",
+  "description": "Transform raw ideas into optimized AI prompts with smart templates and style options",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Prompt Maker",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  }
+}
